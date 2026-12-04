@@ -1,13 +1,13 @@
-import { Image } from 'expo-image';
 import { useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { HeroImage } from '@/components/HeroImage';
 import { openInApp, useActions } from '@/components/actions';
 import { BackButton, Button, Gap, H1, Muted, Pill, Screen } from '@/components/ui';
 import { SITE } from '@/content/static';
 import { useContent, useEventDetail } from '@/content/store';
 import { dateParts, fmtTime, isOnline, isUpcoming } from '@/lib/dates';
-import { colors, fonts, space } from '@/theme';
+import { colors, fonts } from '@/theme';
 
 export default function EventScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
@@ -37,7 +37,7 @@ export default function EventScreen() {
   return (
     <Screen>
       <BackButton />
-      {detail?.image ? <Image source={detail.image} style={s.hero} contentFit="cover" transition={150} /> : null}
+      {detail?.image ? <HeroImage source={detail.image} /> : null}
       <View style={{ flexDirection: 'row' }}>
         <Pill>{event.type}</Pill>
         {!upcoming && <Pill>Past event</Pill>}
@@ -83,7 +83,6 @@ function Row({ icon, text, onPress }: { icon: string; text: string; onPress?: ()
 }
 
 const s = StyleSheet.create({
-  hero: { marginHorizontal: -space.gutter, marginBottom: 14, aspectRatio: 3 / 2, backgroundColor: colors.white },
   kv: { gap: 10, marginVertical: 16 },
   kvRow: { flexDirection: 'row', gap: 10 },
   kvIcon: { width: 22, textAlign: 'center', fontSize: 14 },

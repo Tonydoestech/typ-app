@@ -16,6 +16,8 @@ then downloads the latest events and news from the TYP website in the background
 
 ---
 
+New to all this? **[UPDATING.md](UPDATING.md)** walks through pulling changes, testing, sending a new TestFlight build, and basic VS Code commands.
+
 ## 1. Run it on your phone (Expo Go)
 
 You only need to do steps 1–3 once.

@@ -1,14 +1,14 @@
-import { Image } from 'expo-image';
 import { useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
+import { HeroImage } from '@/components/HeroImage';
 import { openInApp } from '@/components/actions';
 import { BackButton, Button, Gap, H1, Muted, Screen } from '@/components/ui';
 import { parseLongDate } from '@/content/parse';
 import { SITE } from '@/content/static';
 import { useArticle, useContent } from '@/content/store';
 import { fmtNewsDate } from '@/lib/dates';
-import { colors, fonts, space } from '@/theme';
+import { colors, fonts } from '@/theme';
 
 export default function ArticleScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
@@ -24,7 +24,7 @@ export default function ArticleScreen() {
   return (
     <Screen>
       <BackButton />
-      {image ? <Image source={image} style={s.hero} contentFit="cover" contentPosition="center" transition={150} /> : null}
+      {image ? <HeroImage source={image} /> : null}
       {item && <Text style={s.cat}>{item.category}</Text>}
       <View style={{ marginVertical: 8 }}>
         <H1 before={item?.title ?? 'Article'} size={22} />
@@ -46,7 +46,6 @@ export default function ArticleScreen() {
 }
 
 const s = StyleSheet.create({
-  hero: { marginHorizontal: -space.gutter, marginBottom: 14, aspectRatio: 3 / 2, backgroundColor: colors.white },
   cat: { alignSelf: 'flex-start', fontFamily: fonts.bold, fontSize: 10.5, letterSpacing: 0.6, textTransform: 'uppercase', backgroundColor: colors.cyanSoft, color: colors.ink, paddingVertical: 2, paddingHorizontal: 6, overflow: 'hidden' },
   date: { fontFamily: fonts.body, fontSize: 12.5, color: colors.ink, opacity: 0.7 },
   body: { fontFamily: fonts.body, fontSize: 15.5, lineHeight: 25, color: colors.ink, marginVertical: 6 },

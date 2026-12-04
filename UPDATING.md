@@ -1,13 +1,45 @@
 # Updating the TYP app: a beginner's guide
 
-This guide is for you, not for developers. It covers how to get the latest changes onto your
-computer, try them on your phone, and send a new version to TestFlight.
+This guide is for you, not for developers.
+
+## Every time a change is made (the short version)
+
+The app is already on your phone from TestFlight. You do **not** need Expo Go for this.
+
+1. **Merge the PR** on GitHub.
+2. **Get the change** in the VS Code terminal:
+
+   ```bash
+   git pull
+   npm install
+   ```
+
+3. **Send it out.** Each PR says which one it needs:
+   - **Most changes, a quick update:**
+
+     ```bash
+     npx eas-cli@latest update --channel production --message "What changed"
+     ```
+
+   - **Only when the PR says a new build is needed:**
+
+     ```bash
+     npx eas-cli@latest build --platform ios --profile production --auto-submit
+     ```
+
+4. **See it on your phone.**
+   - After a quick update: close the app, open it, wait a few seconds, close it, and open it again.
+   - After a new build: wait for Apple's email (usually under an hour), open **TestFlight**, and tap **Update**.
+
+That's it. The rest of this guide explains each step in more detail.
+
+---
 
 **The big picture:**
 
 1. Changes are made on GitHub as **pull requests** (PRs). You review a PR and click **Merge**.
 2. You **pull** those merged changes down to your computer (VS Code).
-3. You **try them** on your phone with Expo Go.
+3. *(Optional)* You **preview** them on your phone with Expo Go before sending them out.
 4. When you're happy, you send it out one of two ways:
    - a **quick update** that goes straight to phones that already have the app (step 6), or
    - a **new build** through TestFlight (step 4), when the change needs it.
@@ -41,7 +73,10 @@ Then always run this, in case new packages were added:
 npm install
 ```
 
-## Step 3. Try it on your phone (Expo Go)
+## Step 3. (Optional) Preview before sending it out, with Expo Go
+
+**Skip this step** unless you want to try a change before your testers get it. The TestFlight app
+doesn't need it.
 
 ```bash
 npx expo start

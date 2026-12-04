@@ -8,7 +8,9 @@ computer, try them on your phone, and send a new version to TestFlight.
 1. Changes are made on GitHub as **pull requests** (PRs). You review a PR and click **Merge**.
 2. You **pull** those merged changes down to your computer (VS Code).
 3. You **try them** on your phone with Expo Go.
-4. When you're happy, you **build** a new version and **send it to TestFlight**.
+4. When you're happy, you send it out one of two ways:
+   - a **quick update** that goes straight to phones that already have the app (step 6), or
+   - a **new build** through TestFlight (step 4), when the change needs it.
 
 ---
 
@@ -52,8 +54,8 @@ To stop it, click in the terminal and press <kbd>Ctrl</kbd> + <kbd>C</kbd>.
 
 ## Step 4. Send a new version to TestFlight
 
-The TestFlight app on your phone **does not update by itself** when code changes. Every time you
-want testers to see changes, you make a new build:
+Use this for the first install and for changes a quick update can't carry (see
+"Quick update or new build?" below). Most everyday changes can use a quick update instead (step 6).
 
 ```bash
 npx eas-cli@latest build --platform ios --profile production
@@ -87,15 +89,62 @@ npx eas-cli@latest build --platform ios --profile production --auto-submit
    usually within a day.
 4. Testers install the **TestFlight** app from the App Store and accept the email invite.
 
+## Step 6. Publish a quick update (over the air)
+
+A quick update sends new screens, text and layout straight to phones that already have the app,
+with no new build, no Apple processing and no TestFlight "Update" tap. It takes about a minute.
+
+**One-time setup** (do this once, after merging the PR that added quick updates):
+
+```bash
+npx eas-cli@latest update:configure
+```
+
+This links the app to Expo's update service and saves a couple of settings in `app.json`. Commit
+that change (Source Control → type a message like "Configure updates" → **Commit** → **Sync**).
+Then make **one new build** (step 4) and install it from TestFlight. Phones need that build before
+they can receive quick updates.
+
+**After that, every quick update is:**
+
+```bash
+git pull
+npm install
+npx eas-cli@latest update --channel production --message "Describe the change"
+```
+
+The message is just a note for you, like "Fix photo sizes". You can see every update on
+<https://expo.dev>.
+
+**When people get it:** the app checks for updates each time it opens and downloads them in the
+background. The change shows up the **next** time the app is opened. To see it yourself right
+away: open the app, wait a few seconds, swipe it closed, and open it again.
+
+**Undo a bad update:** run `npx eas-cli@latest update:rollback` and pick the previous one, or
+publish a new update with the fix.
+
 ---
 
-## When do I need a new TestFlight build?
+## Quick update or new build?
 
 | What changed | What to do |
 | --- | --- |
 | New events or news on the TYP website | **Nothing.** The app downloads them by itself. |
-| Code changes (a merged PR) | Pull, then build and submit (steps 2 and 4) |
-| Board, committees, mentorship dates, sponsor logos | These live in `src/content/static.ts`, so it's a code change: build and submit |
+| Screens, text, colors, layout, photos, links | **Quick update** (step 6) |
+| Board, committees, mentorship dates (`src/content/static.ts`) | **Quick update** (step 6) |
+| New or changed sponsor logo images | **Quick update** (step 6) |
+| App icon, splash screen, app name | **New build** (step 4) |
+| A new package that adds phone features (camera, notifications, etc.) | **New build** (step 4) |
+| A new permission (like location or photos) | **New build** (step 4) |
+| Upgrading the Expo version | **New build** (step 4) |
+| Changes to `app.json` | Usually a **new build** (step 4) |
+
+**Rule of thumb:** if a PR only changes files in `src/` (or images in `assets/sponsors/`), a quick
+update is enough. If it changes `app.json`, `package.json` dependencies, or the app icon, do a new
+build. When in doubt, a new build always works; Claude will also say which one a PR needs.
+
+**Version numbers:** quick updates only reach builds made with the same app version (the
+`"version"` in `app.json`, now `1.0.0`). If you ever change that version, make a new build first.
 
 ---
 
@@ -114,6 +163,7 @@ npx eas-cli@latest build --platform ios --profile production --auto-submit
 | `npx expo start --clear` | Same, but clears the cache first. Try it if the app acts strangely. |
 | `npx eas-cli@latest build --platform ios --profile production` | Make a new iPhone build in the cloud. |
 | `npx eas-cli@latest submit --platform ios --latest` | Send the newest build to TestFlight. |
+| `npx eas-cli@latest update --channel production --message "…"` | Send a quick update to phones that already have the app. |
 | `npm run typecheck` | Check the code for mistakes. |
 | <kbd>Ctrl</kbd> + <kbd>C</kbd> | Stop whatever is running in the terminal. |
 | <kbd>↑</kbd> (up arrow) | Bring back the last command you typed. |

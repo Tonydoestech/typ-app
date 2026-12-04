@@ -1,7 +1,40 @@
 # TYP app
 
-A mobile app for Tucson Young Professionals, built with [Expo](https://expo.dev) (React Native).
-It's an unofficial concept by a TYP member, meant to show the board what a TYP app could be.
+A native iOS and Android app concept for **Tucson Young Professionals**, a nonprofit of about 400
+young professionals. It brings TYP's events, news, sponsors and membership into one fast,
+on-brand mobile app. Designed and built by Antonio Hernandez.
+
+> **Unofficial concept.** Not affiliated with or endorsed by Tucson Young Professionals. TYP's name,
+> logo, sponsor logos and content belong to their owners and appear here only to demo the concept.
+
+## Screenshots
+
+| Home | Events | Event details |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/home.png" width="240" alt="Home tab"> | <img src="docs/screenshots/events.png" width="240" alt="Events tab"> | <img src="docs/screenshots/event.png" width="240" alt="Event details"> |
+| **Add to calendar** | **News** | **Member** |
+| <img src="docs/screenshots/add-to-calendar.png" width="240" alt="Add to calendar sheet"> | <img src="docs/screenshots/news.png" width="240" alt="Newsroom"> | <img src="docs/screenshots/member.png" width="240" alt="Member tab"> |
+
+To swap in new screenshots, replace the files in [`docs/screenshots/`](docs/screenshots/) with the
+same names (portrait phone screenshots work best).
+
+## Highlights
+
+- **Always-fresh content with no backend:** reads TYP's public website, shows the saved copy
+  instantly, refreshes in the background, and works offline. The data layer is swappable for a
+  Webflow CMS API behind a free Cloudflare Worker.
+- **Resilient HTML parser** that finds events and articles by their links instead of fragile CSS
+  classes, with a self-check script.
+- **Native touches:** slide-up sheets for Apple, Google and Outlook calendars and for Apple Maps,
+  Google Maps and Waze, plus an in-app browser for registration and membership.
+- **Shipping pipeline:** cloud builds to TestFlight with EAS, plus over-the-air updates for quick fixes.
+
+## Tech stack
+
+TypeScript · React Native · Expo (SDK 58) · Expo Router · expo-image · AsyncStorage ·
+EAS Build, Submit and Update · TestFlight
+
+---
 
 What it does:
 
